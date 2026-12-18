@@ -1,13 +1,18 @@
 ---
 // SILO — hidden "main course of choice" card (owner request 2026-12-18).
 // Not linked from the nav, footer, or sitemap, and marked noindex: reachable
-// only by its direct URL (/main-choice/). Standalone page on purpose — the
-// shared Layout adds nav and footer, and this page is a title and a list only.
+// only by its direct URL (/main-choice/), which guests open from a QR code.
+// Standalone page on purpose — the shared Layout adds nav and footer.
+// Visual language is the site's printed menu (MenuPage.astro): SILO wordmark,
+// start-aligned Blender Black heads led by the cotto pill and closed by a
+// hairline, Bold dish names, Light warm-stone details.
 // Dish names and details are the owner's wording (pasta details from the
 // restaurant menu rows ps-01 and ps-07). No sides or portion weights on the
 // mains; the shared table sides are listed in their own section.
 import '../styles/tokens.css';
 import '../styles/global.css';
+import '../styles/ambient.css';
+import logoRed from '../assets/logo-red.svg?raw';
 
 const dishes = [
   { name: 'לינגוויני פונגי טרטופו כמהין', detail: 'שמנת, חמאה, פורטבלה וכמהין' },
@@ -26,31 +31,39 @@ const tableSides = ['סלט ירקות שוק', 'פירה באטר חלבי', '�
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#241813" />
     <title>עיקרית לבחירה | SILO</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/blender-light.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/blender-bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/blender-black.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <main class="card">
-      <h1>עיקרית לבחירה</h1>
-      <ul class="dishes">
+      <header class="masthead">
+        <span class="logo" role="img" aria-label="SILO" set:html={logoRed} />
+        <h1>עיקרית לבחירה</h1>
+      </header>
+
+      <ul class="dishes" role="list">
         {dishes.map(({ name, detail }) => (
           <li>
-            <span class="name">{name}</span>
-            <span class="detail">{detail}</span>
+            <h2 class="dish-name">{name}</h2>
+            <p class="dish-detail">{detail}</p>
           </li>
         ))}
       </ul>
-      <section class="extra" aria-labelledby="kids-title">
-        <h2 id="kids-title">ילדודס</h2>
-        <p>שניצלונים או פסטה פנה ברוטב לבחירה</p>
+
+      <section class="group" aria-labelledby="kids-title">
+        <h2 class="group-title" id="kids-title">ילדודס</h2>
+        <p class="dish-name">שניצלונים או פסטה פנה ברוטב לבחירה</p>
       </section>
-      <section class="extra" aria-labelledby="sides-title">
-        <h2 id="sides-title">תוספות למרכז השולחן</h2>
-        <ul class="sides">
-          {tableSides.map((side) => <li>{side}</li>)}
+
+      <section class="group" aria-labelledby="sides-title">
+        <h2 class="group-title" id="sides-title">תוספות למרכז השולחן</h2>
+        <ul class="sides" role="list">
+          {tableSides.map((side) => <li class="dish-name">{side}</li>)}
         </ul>
       </section>
     </main>
@@ -59,63 +72,94 @@ const tableSides = ['סלט ירקות שוק', 'פירה באטר חלבי', '�
 
 <style>
   .card {
-    max-inline-size: 30rem;
+    --hairline: color-mix(in srgb, var(--color-text) 15%, transparent);
+    max-inline-size: 32rem;
     margin-inline: auto;
-    padding: var(--space-16) var(--space-6);
-    min-block-size: 100dvh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    text-align: center;
+    padding: var(--space-8) var(--space-6) var(--space-16);
+  }
+
+  /* masthead: the real wordmark (as in the nav), then the page title */
+  .masthead {
+    padding-block-end: var(--space-8);
+    margin-block-end: var(--space-8);
+    border-block-end: 1px solid var(--hairline);
+  }
+  .logo {
+    display: block;
+    block-size: 40px;
+    aspect-ratio: 273.33 / 135.37;
+    color: var(--color-on-ground);
+  }
+  .logo :global(svg) {
+    display: block;
+    block-size: 100%;
+    inline-size: 100%;
+    color: var(--color-on-ground);
   }
   h1 {
-    font-size: clamp(2rem, 8vw, var(--text-2xl));
+    margin-block-start: var(--space-12);
+    font-size: clamp(2.25rem, 10vw, 3rem);
     font-weight: var(--weight-display);
-    margin-block-end: var(--space-8);
+    line-height: 1.05;
   }
+
+  /* dish rows — the printed-menu row without prices */
   .dishes {
     list-style: none;
     padding: 0;
+    display: grid;
+    gap: var(--space-8);
   }
-  .dishes li {
-    padding-block: var(--space-4);
-    border-block-end: 1px solid var(--color-ground-raised);
-  }
-  .name {
-    display: block;
+  .dish-name {
     font-size: var(--text-lg);
+    font-weight: var(--weight-heading);
+    line-height: 1.25;
   }
-  .detail {
-    display: block;
-    font-size: var(--text-sm);
-    color: var(--color-on-ground-soft);
+  .dish-detail {
     margin-block-start: var(--space-1);
-  }
-  .dishes li:last-child { border-block-end: 0; }
-  .extra {
-    margin-block-start: var(--space-8);
-    padding-block-start: var(--space-6);
-    border-block-start: 1px solid var(--color-on-ground-soft);
-  }
-  .extra h2 {
-    font-size: var(--text-sm);
-    letter-spacing: 0.08em;
     color: var(--color-on-ground-soft);
-    margin-block-end: var(--space-2);
+    font-size: var(--text-base);
   }
-  .extra p {
-    font-size: var(--text-lg);
-    margin-inline: auto;
+
+  /* section heads — cotto pill, Blender Black, closing hairline (MenuPage) */
+  .group {
+    margin-block-start: var(--space-16);
+  }
+  .group-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-block-end: var(--space-6);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-display);
+    line-height: 1.1;
+  }
+  .group-title::before {
+    content: '';
+    flex: none;
+    inline-size: var(--space-8);
+    block-size: 4px;
+    border-radius: 999px;
+    background: var(--color-warm-surface);
+  }
+  .group-title::after {
+    content: '';
+    flex: 1 1 auto;
+    block-size: 1px;
+    background: var(--hairline);
   }
   .sides {
     list-style: none;
     padding: 0;
-    font-size: var(--text-lg);
-    line-height: 2;
+    display: grid;
+    gap: var(--space-4);
   }
+
   @media print {
     body { background: #fff; color: #241813; }
-    .extra h2, .detail { color: #5a4a3c; }
-    .dishes li { border-color: #ccc; }
+    body::after { display: none; }
+    .logo, .logo :global(svg) { color: #241813; }
+    .dish-detail { color: #5a4a3c; }
+    .card { --hairline: #ccc; }
   }
 </style>
