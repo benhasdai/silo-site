@@ -101,6 +101,7 @@ export const UI: Record<Locale, UiStrings> = {
         cocktails: 'קוקטיילים',
         wine: 'יין',
         desserts: 'קינוחים',
+        kids: 'ילדים',
       },
       categories: {
         starters: 'ראשונות',
@@ -185,6 +186,7 @@ export const UI: Record<Locale, UiStrings> = {
         cocktails: 'Cocktails',
         wine: 'Wine',
         desserts: 'Desserts',
+        kids: 'Kids',
       },
       categories: {
         starters: 'Starters',
@@ -270,6 +272,7 @@ export const UI: Record<Locale, UiStrings> = {
         cocktails: 'Коктейли',
         wine: 'Вино',
         desserts: 'Десерты',
+        kids: 'Детям',
       },
       categories: {
         starters: 'Закуски',

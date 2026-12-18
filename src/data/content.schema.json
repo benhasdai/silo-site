@@ -38,7 +38,7 @@
     },
     "MenuTab": {
       "type": "string",
-      "enum": ["restaurant", "business", "brunch", "cocktails", "wine", "desserts"]
+      "enum": ["restaurant", "business", "brunch", "cocktails", "wine", "desserts", "kids"]
     },
     "MenuCategory": {
       "type": "string",
