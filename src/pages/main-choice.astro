@@ -3,19 +3,21 @@
 // Not linked from the nav, footer, or sitemap, and marked noindex: reachable
 // only by its direct URL (/main-choice/). Standalone page on purpose — the
 // shared Layout adds nav and footer, and this page is a title and a list only.
-// Dish names are the owner's wording. Details come from the restaurant menu
-// rows in the content snapshot (ps-01, ps-07, mn-04, mn-07, mn-08) with the
-// sides and portion weights left out on purpose.
+// Dish names and details are the owner's wording (pasta details from the
+// restaurant menu rows ps-01 and ps-07). No sides or portion weights on the
+// mains; the shared table sides are listed in their own section.
 import '../styles/tokens.css';
 import '../styles/global.css';
 
 const dishes = [
   { name: 'לינגוויני פונגי טרטופו כמהין', detail: 'שמנת, חמאה, פורטבלה וכמהין' },
   { name: 'ספגטי קרבונרה', detail: 'בייקון טלה, חלמון, חמאה' },
-  { name: 'דניס', detail: 'פילה' },
-  { name: 'פרגית', detail: 'שיפודים בנוסח מחוז אברוצו, עם בצל מקורמל' },
-  { name: 'כבד ביין', detail: 'ביין תאנים, עם בצל קונפי' },
+  { name: 'דניס', detail: 'פילה דניס על הגריל' },
+  { name: 'פרגית בנוסח אברוצו', detail: '2 שיפודי פרגית עם בצל קונפי' },
+  { name: 'כבד ביין', detail: 'כבדים, ציר בקר 30 שעות, יין אדום ובצל קונפי' },
 ];
+
+const tableSides = ['סלט ירקות שוק', 'פירה באטר חלבי', 'תפוחי אדמה קריספיים'];
 ---
 <!doctype html>
 <html lang="he" dir="rtl">
@@ -41,9 +43,15 @@ const dishes = [
           </li>
         ))}
       </ul>
-      <section class="kids" aria-labelledby="kids-title">
+      <section class="extra" aria-labelledby="kids-title">
         <h2 id="kids-title">ילדודס</h2>
         <p>שניצלונים או פסטה פנה ברוטב לבחירה</p>
+      </section>
+      <section class="extra" aria-labelledby="sides-title">
+        <h2 id="sides-title">תוספות למרכז השולחן</h2>
+        <ul class="sides">
+          {tableSides.map((side) => <li>{side}</li>)}
+        </ul>
       </section>
     </main>
   </body>
@@ -84,24 +92,30 @@ const dishes = [
     margin-block-start: var(--space-1);
   }
   .dishes li:last-child { border-block-end: 0; }
-  .kids {
+  .extra {
     margin-block-start: var(--space-8);
     padding-block-start: var(--space-6);
     border-block-start: 1px solid var(--color-on-ground-soft);
   }
-  .kids h2 {
+  .extra h2 {
     font-size: var(--text-sm);
     letter-spacing: 0.08em;
     color: var(--color-on-ground-soft);
     margin-block-end: var(--space-2);
   }
-  .kids p {
+  .extra p {
     font-size: var(--text-lg);
     margin-inline: auto;
   }
+  .sides {
+    list-style: none;
+    padding: 0;
+    font-size: var(--text-lg);
+    line-height: 2;
+  }
   @media print {
     body { background: #fff; color: #241813; }
-    .kids h2, .detail { color: #5a4a3c; }
+    .extra h2, .detail { color: #5a4a3c; }
     .dishes li { border-color: #ccc; }
   }
 </style>
