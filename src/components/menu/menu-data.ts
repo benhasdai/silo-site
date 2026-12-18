@@ -24,6 +24,7 @@ export function getTabs(locale: Locale = DEFAULT_LOCALE): TabDef[] {
     { id: 'cocktails', label: t.cocktails },
     { id: 'wine', label: t.wine },
     { id: 'desserts', label: t.desserts },
+    { id: 'kids', label: t.kids },
   ];
 }
 

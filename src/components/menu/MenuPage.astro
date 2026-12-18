@@ -27,9 +27,11 @@ const brunchItems = getMenuItems('brunch');
 const cocktailItems = getMenuItems('cocktails');
 const wineItems = getMenuItems('wine');
 const dessertItems = getMenuItems('desserts');
+const kidsItems = getMenuItems('kids');
 
 const wineNote = translateNote('wine_pouring_note', getNote('wine_pouring_note'), locale);
 const businessNote = translateNote('business_price_note', getNote('business_price_note'), locale);
+const kidsNote = translateNote('kids_note', getNote('kids_note'), locale);
 const allergenNote = translateNote('allergen_note', getNote('allergen_note'), locale);
 const priceNote = translateNote('price_vat_note', getNote('price_vat_note'), locale);
 
@@ -50,6 +52,7 @@ const flatTabs = [
   { id: 'cocktails', items: cocktailItems },
   { id: 'wine', items: wineItems },
   { id: 'desserts', items: dessertItems },
+  { id: 'kids', items: kidsItems },
 ];
 
 const tabLabel = (id: string) => TABS.find((tab) => tab.id === id)?.label ?? id;
@@ -104,7 +107,7 @@ const menuSchema = {
         id={tab.id}
         title={tabLabel(tab.id)}
         items={tab.items}
-        note={tab.id === 'business' ? businessNote : undefined}
+        note={tab.id === 'business' ? businessNote : tab.id === 'kids' ? kidsNote : undefined}
         locale={locale}
       />
     ))}
@@ -248,7 +251,7 @@ const menuSchema = {
 
   /* Mobile + JS: the tab bar stays sticky at the top (owner ruling 2026-09-25 —
      guests missed brunch/cocktails when it docked to the bottom), laid out as
-     equal columns so all six menus are in view at once. The dietary toggles
+     equal columns so every menu is in view at once. The dietary toggles
      take the bottom dock instead (filter row, below). No-JS keeps the
      scrolling anchor bar. */
   @media (max-width: 767px) {

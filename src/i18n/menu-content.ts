@@ -78,6 +78,9 @@ const EN: ItemTranslations = {
   'bz-01': { name: 'Choice of Starter', desc: 'Polenta (corn cream, butter and parmesan) · Caesar salad (romaine, parmesan and croutons) · Panzanella salad (market vegetables, croutons and oregano)' },
   'bz-02': { name: 'Choice of Main', desc: 'A selection of pastas, fish and cuts from the menu' },
   'bz-03': { name: 'Choice of Dessert', desc: "Pavlova Tower · Tiramisu Like Mom's · Fruit Sorbet — add-on" },
+  'kd-01': { name: 'Pizzetta Margherita' },
+  'kd-02': { name: 'Fusilli Pasta', desc: 'In tomato / mushroom cream / rosé / Bolognese sauce' },
+  'kd-03': { name: 'Homemade Mini Schnitzels', desc: 'With crispy potatoes / fries' },
   'bz-04': { name: 'Bar Specials', desc: 'Aperol Spritz · Paloma · Mimosa · Bellini · House Wine · Draft Beer — add-on' },
   'ck-01': { name: 'Negroni', desc: 'Gin, Campari and red vermouth (demo — will be replaced with the real bar menu)' },
   'ck-02': { name: 'Aperol Spritz', desc: 'Aperol, prosecco and soda' },
@@ -159,6 +162,9 @@ const RU: ItemTranslations = {
   'bz-01': { name: 'Закуска на выбор', desc: 'Полента (кукурузный крем, масло и пармезан) · Салат Цезарь (ромэн, пармезан и гренки) · Салат панцанелла (овощи с рынка, гренки и орегано)' },
   'bz-02': { name: 'Основное блюдо на выбор', desc: 'Выбор паст, рыбы и мясных блюд из меню' },
   'bz-03': { name: 'Десерт на выбор', desc: 'Башня «Павлова» · Тирамису как у мамы · Фруктовый сорбет — доплата' },
+  'kd-01': { name: 'Пиццетта Маргарита' },
+  'kd-02': { name: 'Паста фузилли', desc: 'В томатном соусе / сливочном с грибами / розе / болоньезе' },
+  'kd-03': { name: 'Домашние мини-шницели', desc: 'С хрустящим картофелем / картофелем фри' },
   'bz-04': { name: 'Специальные предложения бара', desc: 'Апероль Шприц · Палома · Мимоза · Беллини · Домашнее вино · Разливное пиво — доплата' },
   'ck-01': { name: 'Негрони', desc: 'Джин, кампари и красный вермут (демо — будет заменено реальным барным меню)' },
   'ck-02': { name: 'Апероль Шприц', desc: 'Апероль, просекко и содовая' },
@@ -183,6 +189,7 @@ const SITE_NOTE_TRANSLATIONS: Partial<Record<Locale, Record<string, string>>> = 
       'Dishes may contain allergens. For questions about ingredients and allergens, our team is happy to help.',
     price_vat_note: 'Prices are in new Israeli shekels (₪) and include VAT.',
     business_price_note: 'The price is set by the chosen main course.',
+    kids_note: 'Up to age 8 · Every dish is served with lemonade / orange / grape juice and a scoop of vanilla ice cream or strawberry sorbet.',
   },
   ru: {
     wine_pouring_note: 'Более 200 бутылок в нашем винном погребе — спросите персонал об экскурсии.',
@@ -190,6 +197,7 @@ const SITE_NOTE_TRANSLATIONS: Partial<Record<Locale, Record<string, string>>> = 
       'Блюда могут содержать аллергены. По вопросам о составе и аллергенах — наш персонал всегда поможет.',
     price_vat_note: 'Цены указаны в новых израильских шекелях (₪) и включают НДС.',
     business_price_note: 'Цена определяется выбранным основным блюдом.',
+    kids_note: 'До 8 лет · Каждое блюдо подаётся с лимонадом / апельсиновым / виноградным соком и шариком ванильного мороженого или клубничного сорбета.',
   },
 };
 

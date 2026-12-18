@@ -22,7 +22,7 @@ if (!sheetId) {
   process.exit(0);
 }
 
-const MENU_TABS = ['restaurant', 'business', 'brunch', 'cocktails', 'wine', 'desserts'];
+const MENU_TABS = ['restaurant', 'business', 'brunch', 'cocktails', 'wine', 'desserts', 'kids'];
 const MENU_CATEGORIES = [
   'starters', 'salads', 'pizzas', 'pastas', 'mains',
   'desserts', 'cocktails', 'wine', 'wine_glass', 'alcohol',
