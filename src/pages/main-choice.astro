@@ -1,0 +1,91 @@
+---
+// SILO — hidden "main course of choice" card (owner request 2026-12-18).
+// Not linked from the nav, footer, or sitemap, and marked noindex: reachable
+// only by its direct URL (/main-choice/). Standalone page on purpose — the
+// shared Layout adds nav and footer, and this page is a title and a list only.
+// Dish names are the owner's wording; sides are intentionally omitted.
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+const dishes = [
+  'לינגוויני פונגי טרטופו כמהין',
+  'ספגטי קרבונרה',
+  'דניס',
+  'פרגית',
+  'כבד ביין',
+];
+---
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#241813" />
+    <title>עיקרית לבחירה | SILO</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/blender-light.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/blender-bold.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <main class="card">
+      <h1>עיקרית לבחירה</h1>
+      <ul class="dishes">
+        {dishes.map((name) => <li>{name}</li>)}
+      </ul>
+      <section class="kids" aria-labelledby="kids-title">
+        <h2 id="kids-title">ילדודס</h2>
+        <p>שניצלונים או פסטה פנה ברוטב לבחירה</p>
+      </section>
+    </main>
+  </body>
+</html>
+
+<style>
+  .card {
+    max-inline-size: 30rem;
+    margin-inline: auto;
+    padding: var(--space-16) var(--space-6);
+    min-block-size: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(2rem, 8vw, var(--text-2xl));
+    font-weight: var(--weight-display);
+    margin-block-end: var(--space-8);
+  }
+  .dishes {
+    list-style: none;
+    padding: 0;
+  }
+  .dishes li {
+    font-size: var(--text-lg);
+    padding-block: var(--space-4);
+    border-block-end: 1px solid var(--color-ground-raised);
+  }
+  .dishes li:last-child { border-block-end: 0; }
+  .kids {
+    margin-block-start: var(--space-8);
+    padding-block-start: var(--space-6);
+    border-block-start: 1px solid var(--color-on-ground-soft);
+  }
+  .kids h2 {
+    font-size: var(--text-sm);
+    letter-spacing: 0.08em;
+    color: var(--color-on-ground-soft);
+    margin-block-end: var(--space-2);
+  }
+  .kids p {
+    font-size: var(--text-lg);
+    margin-inline: auto;
+  }
+  @media print {
+    body { background: #fff; color: #241813; }
+    .kids h2 { color: #241813; }
+    .dishes li { border-color: #ccc; }
+  }
+</style>
