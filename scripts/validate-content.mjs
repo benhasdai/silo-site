@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 
 const file = new URL('../src/data/content-snapshot.json', import.meta.url);
 const errors = [];
-const allowedTabs = new Set(['restaurant', 'business', 'brunch', 'cocktails', 'wine', 'desserts']);
+const allowedTabs = new Set(['restaurant', 'business', 'brunch', 'cocktails', 'wine', 'desserts', 'kids']);
 const allowedCategories = new Set([
   'starters', 'salads', 'pizzas', 'pastas', 'mains',
   'desserts', 'cocktails', 'wine', 'wine_glass', 'alcohol',

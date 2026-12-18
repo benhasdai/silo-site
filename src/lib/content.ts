@@ -8,7 +8,7 @@
 // migration; there is no live-refresh mechanism today.
 import snapshot from '../data/content-snapshot.json';
 
-export type MenuTab = 'restaurant' | 'business' | 'brunch' | 'cocktails' | 'wine' | 'desserts';
+export type MenuTab = 'restaurant' | 'business' | 'brunch' | 'cocktails' | 'wine' | 'desserts' | 'kids';
 export type MenuCategory =
   | 'starters' | 'salads' | 'pizzas' | 'pastas' | 'mains'
   | 'desserts' | 'cocktails' | 'wine' | 'wine_glass' | 'alcohol';
