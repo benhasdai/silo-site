@@ -3,16 +3,18 @@
 // Not linked from the nav, footer, or sitemap, and marked noindex: reachable
 // only by its direct URL (/main-choice/). Standalone page on purpose — the
 // shared Layout adds nav and footer, and this page is a title and a list only.
-// Dish names are the owner's wording; sides are intentionally omitted.
+// Dish names are the owner's wording. Details come from the restaurant menu
+// rows in the content snapshot (ps-01, ps-07, mn-04, mn-07, mn-08) with the
+// sides and portion weights left out on purpose.
 import '../styles/tokens.css';
 import '../styles/global.css';
 
 const dishes = [
-  'לינגוויני פונגי טרטופו כמהין',
-  'ספגטי קרבונרה',
-  'דניס',
-  'פרגית',
-  'כבד ביין',
+  { name: 'לינגוויני פונגי טרטופו כמהין', detail: 'שמנת, חמאה, פורטבלה וכמהין' },
+  { name: 'ספגטי קרבונרה', detail: 'בייקון טלה, חלמון, חמאה' },
+  { name: 'דניס', detail: 'פילה' },
+  { name: 'פרגית', detail: 'שיפודים בנוסח מחוז אברוצו, עם בצל מקורמל' },
+  { name: 'כבד ביין', detail: 'ביין תאנים, עם בצל קונפי' },
 ];
 ---
 <!doctype html>
@@ -32,7 +34,12 @@ const dishes = [
     <main class="card">
       <h1>עיקרית לבחירה</h1>
       <ul class="dishes">
-        {dishes.map((name) => <li>{name}</li>)}
+        {dishes.map(({ name, detail }) => (
+          <li>
+            <span class="name">{name}</span>
+            <span class="detail">{detail}</span>
+          </li>
+        ))}
       </ul>
       <section class="kids" aria-labelledby="kids-title">
         <h2 id="kids-title">ילדודס</h2>
@@ -63,9 +70,18 @@ const dishes = [
     padding: 0;
   }
   .dishes li {
-    font-size: var(--text-lg);
     padding-block: var(--space-4);
     border-block-end: 1px solid var(--color-ground-raised);
+  }
+  .name {
+    display: block;
+    font-size: var(--text-lg);
+  }
+  .detail {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--color-on-ground-soft);
+    margin-block-start: var(--space-1);
   }
   .dishes li:last-child { border-block-end: 0; }
   .kids {
@@ -85,7 +101,7 @@ const dishes = [
   }
   @media print {
     body { background: #fff; color: #241813; }
-    .kids h2 { color: #241813; }
+    .kids h2, .detail { color: #5a4a3c; }
     .dishes li { border-color: #ccc; }
   }
 </style>
