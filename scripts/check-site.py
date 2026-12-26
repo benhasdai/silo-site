@@ -16,7 +16,7 @@ that silently does nothing, or a tab that never switches. That needs a real
 browser (Lighthouse / chrome-devtools / manual) — see pre-launch-audit.md.
 
 Usage:
-    python3 check-site.py [--target https://benhasdai.github.io] [--dist ../dist]
+    python3 check-site.py [--target https://silo.co.il] [--dist ../dist]
 """
 import argparse
 import glob
@@ -322,7 +322,7 @@ def render(result: dict) -> str:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--target", default="https://benhasdai.github.io")
+    ap.add_argument("--target", default="https://silo.co.il")
     ap.add_argument("--dist", default="", help="local dist/ path to scan for secrets (optional)")
     ap.add_argument("--json", action="store_true", help="emit raw JSON instead of a report")
     ap.add_argument("--url", help="probe a single URL and print its JSON record, then exit")
